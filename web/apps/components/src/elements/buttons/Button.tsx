@@ -67,6 +67,8 @@ export const LinkButton: React.FC<MuiButtonProps> = (props) => (
 
 export interface IconButtonProps extends MuiIconButtonProps {
   tooltip?: string;
+  component?: React.ElementType;
+  href?: string;
 }
 
 export const IconButton: React.FC<IconButtonProps> = ({ tooltip, children, ...props }) => {

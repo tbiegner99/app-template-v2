@@ -41,3 +41,4 @@ export { default as BarChartIcon } from '@mui/icons-material/BarChart';
 export { default as BuildIcon } from '@mui/icons-material/Build';
 export { default as LocationOnIcon } from '@mui/icons-material/LocationOn';
 export { default as BusinessIcon } from '@mui/icons-material/Business';
+export { default as OpenInNewIcon } from '@mui/icons-material/OpenInNew';

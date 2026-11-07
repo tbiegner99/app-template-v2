@@ -7,9 +7,9 @@ import 'package:get_it/get_it.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
-import 'package:mobile/core/db/database_client.dart';
-import 'package:mobile/core/di/service_locator.dart';
-import 'package:mobile/datasources/app_settings_datasource.dart';
+import 'package:__SLUG__/core/db/database_client.dart';
+import 'package:__SLUG__/core/di/service_locator.dart';
+import 'package:__SLUG__/datasources/app_settings_datasource.dart';
 
 class _FakeConnectivity extends Fake
     with MockPlatformInterfaceMixin
@@ -46,7 +46,6 @@ void main() {
   Future<void> setup() => ServiceLocator.setup(
         dbName: '${tempDir.path}/app.db',
         logDirectory: tempDir,
-        registerBleServices: false,
       );
 
   test('DatabaseClient resolved twice is the same singleton', () async {

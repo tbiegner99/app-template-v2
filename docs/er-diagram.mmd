@@ -1,0 +1,22 @@
+erDiagram
+    %% Constitution XIX: a guide, not the source of truth (migrations are).
+    %% Update in the same change as any migration that alters a modeled entity.
+    USER ||--o{ DEVICE_TOKEN : registers
+    USER {
+        text id PK
+        text supertokens_id
+        text email
+        text display_name
+        text date_created
+        text last_modified
+    }
+    DEVICE_TOKEN {
+        text user_id FK
+        text token
+        text platform
+        text platform_version
+        text app_version
+        text device_id
+        text date_created
+        text last_modified
+    }

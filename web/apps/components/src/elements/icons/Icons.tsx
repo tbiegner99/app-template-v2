@@ -35,10 +35,13 @@ export { default as VisibilityOffIcon } from '@mui/icons-material/VisibilityOff'
 export { default as LockIcon } from '@mui/icons-material/Lock';
 export { default as LockResetIcon } from '@mui/icons-material/LockReset';
 export { default as BlockIcon } from '@mui/icons-material/Block';
-export { default as CheckCircleOutlineIcon } from '@mui/icons-material/CheckCircleOutline';
+export { default as CheckCircleOutlineIcon } from '@mui/icons-material/CheckCircleOutlined';
 export { default as AssignmentIcon } from '@mui/icons-material/Assignment';
 export { default as BarChartIcon } from '@mui/icons-material/BarChart';
 export { default as BuildIcon } from '@mui/icons-material/Build';
 export { default as LocationOnIcon } from '@mui/icons-material/LocationOn';
 export { default as BusinessIcon } from '@mui/icons-material/Business';
 export { default as OpenInNewIcon } from '@mui/icons-material/OpenInNew';
+export { default as TrendingUpIcon } from '@mui/icons-material/TrendingUp';
+export { default as TrendingDownIcon } from '@mui/icons-material/TrendingDown';
+export { default as TrendingFlatIcon } from '@mui/icons-material/TrendingFlat';

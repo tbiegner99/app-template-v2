@@ -5,3 +5,7 @@ export * from './Autocomplete';
 export * from './SignaturePad';
 export * from './ImagePicker';
 export * from './wysiwig/TiptapEditor';
+export * from './Slider';
+export * from './PasswordInput';
+export * from './AddressSearchBox';
+export * from './InlineEdit';

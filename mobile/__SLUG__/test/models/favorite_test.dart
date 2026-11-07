@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile/models/favorite.dart';
+import 'package:__SLUG__/models/favorite.dart';
 
 void main() {
   group('Favorite.fromMap', () {

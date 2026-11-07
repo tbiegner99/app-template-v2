@@ -11,6 +11,7 @@ import (
 	appMiddleware "go_backend/src/middleware"
 	"net/http"
 	"os"
+	"strings"
 
 	firebase "firebase.google.com/go/v4"
 	"github.com/gorilla/mux"
@@ -90,6 +91,20 @@ func main() {
 	}
 }
 
+// withUTCTimezone forces the session timezone to UTC as a connection-time
+// parameter (Constitution XX) — not a one-off SET TIME ZONE, which would
+// affect only one pooled connection.
+func withUTCTimezone(dsn string) string {
+	if strings.HasPrefix(dsn, "postgres://") || strings.HasPrefix(dsn, "postgresql://") {
+		sep := "?"
+		if strings.Contains(dsn, "?") {
+			sep = "&"
+		}
+		return dsn + sep + "timezone=UTC"
+	}
+	return strings.TrimSpace(dsn) + " timezone=UTC"
+}
+
 func initDB() (*sql.DB, error) {
 	dsn := os.Getenv("DATABASE_URL")
 	if dsn == "" {
@@ -115,7 +130,7 @@ func initDB() (*sql.DB, error) {
 		}
 		dsn = "host=" + host + " port=" + port + " user=" + user + " password=" + pass + " dbname=" + name + " sslmode=disable"
 	}
-	db, err := sql.Open("postgres", dsn)
+	db, err := sql.Open("postgres", withUTCTimezone(dsn))
 	if err != nil {
 		return nil, err
 	}

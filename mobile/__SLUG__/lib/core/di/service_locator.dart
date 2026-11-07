@@ -25,7 +25,7 @@ import '../../controllers/auth_controller.dart';
 import '../../datasources/auth_datasource.dart';
 import '../../services/auth_service.dart';
 import '../auth/session_datasource.dart';
-
+import '../auth/session_renewer.dart';
 final _locator = GetIt.instance;
 
 class ServiceLocator {
@@ -103,7 +103,11 @@ class ServiceLocator {
     _locator.registerSingleton<String>(deviceId, instanceName: 'deviceId');
 
     final sessionDs = SessionDatasource();
+    // Before anything reads credentials: moves credentials stored by older
+    // builds in SharedPreferences into secure storage, once.
+    await sessionDs.migrateLegacyIfNeeded();
     _locator.registerSingleton<SessionDatasource>(sessionDs);
+    SessionRenewer.configure(cache: settings, session: sessionDs);
     final authDs = AuthDatasource();
     final authService = AuthService(sessionDs, authDs, settings);
     final authController = AuthController(authService);

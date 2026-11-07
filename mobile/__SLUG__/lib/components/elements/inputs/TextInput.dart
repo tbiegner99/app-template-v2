@@ -15,6 +15,7 @@ class TextInput extends StatefulWidget {
   final VoidCallback? onEditingComplete;
   final ValueChanged<String>? onFieldSubmitted;
   final bool showDictation;
+  final Widget? suffixIcon;
   final int? maxLength;
   final int? lines;
 
@@ -33,6 +34,7 @@ class TextInput extends StatefulWidget {
     this.onEditingComplete,
     this.onFieldSubmitted,
     this.showDictation = false,
+    this.suffixIcon,
     this.maxLength,
     this.lines,
   });
@@ -67,6 +69,16 @@ class _TextInputState extends State<TextInput> {
     super.dispose();
   }
 
+  /// The dictation button, the caller's [TextInput.suffixIcon], or both side by side.
+  Widget? _buildSuffix() {
+    final mic = widget.showDictation
+        ? IconButton(icon: Icon(_isListening ? Icons.mic : Icons.mic_none), onPressed: _listen)
+        : null;
+    if (mic == null) return widget.suffixIcon;
+    if (widget.suffixIcon == null) return mic;
+    return Row(mainAxisSize: MainAxisSize.min, children: [mic, widget.suffixIcon!]);
+  }
+
   @override
   Widget build(BuildContext context) {
     return TextFormField(
@@ -78,9 +90,7 @@ class _TextInputState extends State<TextInput> {
         labelText: widget.labelText,
         hintText: widget.hintText,
         prefixIcon: widget.prefixIcon,
-        suffixIcon: widget.showDictation
-            ? IconButton(icon: Icon(_isListening ? Icons.mic : Icons.mic_none), onPressed: _listen)
-            : null,
+        suffixIcon: _buildSuffix(),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(8.0)),
       ),
       obscureText: widget.obscureText,

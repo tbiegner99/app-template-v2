@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
+import '@__SLUG__/components/dist/style.css';
 import { ThemeProvider, TranslationsProvider } from '@__SLUG__/components';
 import translations from './i18n/translations.json';
 import esTranslations from './i18n/translations.es.json';

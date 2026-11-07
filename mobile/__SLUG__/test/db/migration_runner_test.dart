@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
-import 'package:mobile/core/db/app_migration.dart';
-import 'package:mobile/core/db/migration_runner.dart';
+import 'package:__SLUG__/core/db/app_migration.dart';
+import 'package:__SLUG__/core/db/migration_runner.dart';
 
 void main() {
   setUpAll(() {

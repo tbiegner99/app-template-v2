@@ -3,6 +3,7 @@ set -euo pipefail
 source "$__SLUG_UPPER___HOME/lib/resolve-dir.sh"
 source "$__SLUG_UPPER___SCRIPT_DIR/lib/env.sh"
 source "$__SLUG_UPPER___SCRIPT_DIR/lib/compose.sh"
+source "$__SLUG_UPPER___SCRIPT_DIR/lib/liquibase.sh"
 
 _step() { printf "[%s/%s] %s... " "$1" "$2" "$3"; }
 _ok()   { echo "[OK]"; }
@@ -27,12 +28,12 @@ PGPASSWORD="$DB_PASS" "${PSQL[@]}" -d postgres \
   -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = '$DB_NAME' AND pid <> pg_backend_pid();" \
   >/dev/null 2>&1 || true
 PGPASSWORD="$DB_PASS" "${PSQL[@]}" -d postgres \
-  -c "DROP DATABASE IF EXISTS $DB_NAME;" 2>/dev/null || _fail "could not drop database"
+  -c "DROP DATABASE IF EXISTS \"$DB_NAME\";" 2>/dev/null || _fail "could not drop database"
 _ok
 
 _step 3 5 "Recreating database $DB_NAME"
 PGPASSWORD="$DB_PASS" "${PSQL[@]}" -d postgres \
-  -c "CREATE DATABASE $DB_NAME;" 2>/dev/null || _fail "could not create database"
+  -c "CREATE DATABASE \"$DB_NAME\";" 2>/dev/null || _fail "could not create database"
 _ok
 
 _step 4 5 "Applying seed.sql"
@@ -41,16 +42,7 @@ PGPASSWORD="$DB_PASS" "${PSQL[@]}" -d "$DB_NAME" \
 _ok
 
 echo "[5/5] Running Liquibase migrations..."
-docker run --rm \
-  --network host \
-  -v "$__SLUG_UPPER___REPO_ROOT/database:/liquibase/changelog" \
-  liquibase/liquibase \
-  --url="jdbc:postgresql://$DB_HOST:$DB_PORT/$DB_NAME" \
-  --username="$DB_USER" \
-  --password="$DB_PASS" \
-  --search-path=/liquibase/changelog \
-  --changelog-file=changelog-master.xml \
-  update || _fail "Liquibase migration failed"
+___SLUG___run_liquibase_update || _fail "Liquibase migration failed"
 
 echo ""
 echo "Database reset complete."

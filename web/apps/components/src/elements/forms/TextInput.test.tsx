@@ -58,3 +58,15 @@ describe('TextInput within Form', () => {
     expect(screen.getByLabelText('Password')).toBeInTheDocument();
   });
 });
+
+describe('TextInput error prop', () => {
+  it('shows the error state when error is set, without any form validation', () => {
+    render(<TextInput label="Email" value="" onChange={() => {}} error data-id="e" />);
+    expect(screen.getByLabelText('Email')).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it('is not in error by default', () => {
+    render(<TextInput label="Email" value="" onChange={() => {}} />);
+    expect(screen.getByLabelText('Email')).not.toHaveAttribute('aria-invalid', 'true');
+  });
+});

@@ -22,7 +22,16 @@ func RegisterRoutes(db logger.Database) *mux.Router {
 
 	// Public routes
 	subrouter.HandleFunc("/signin", controller.SignIn).Methods(http.MethodPost)
-	subrouter.HandleFunc("/signout", controller.SignOut).Methods(http.MethodPost)
+
+	// Sign-out loads the session when there is one, so the handler can revoke it
+	// server-side (without the middleware the handler never sees a session and
+	// the refresh token would stay valid after sign-out). The session is
+	// optional: a request with no token still gets a 200.
+	signOut := subrouter.NewRoute().Subrouter()
+	signOut.Use(VerifySession(&sessmodels.VerifySessionOptions{
+		SessionRequired: boolPtr(false),
+	}))
+	signOut.HandleFunc("/signout", controller.SignOut).Methods(http.MethodPost)
 
 	// Signup requires either an authenticated admin session or a valid
 	// system-actor key (for bootstrapping the first user / scripted setup).

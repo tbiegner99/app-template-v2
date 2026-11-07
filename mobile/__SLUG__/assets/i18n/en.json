@@ -67,6 +67,20 @@
     "settings.theme.selectTitle": "Select Theme",
     "settings.theme.light": "Light",
     "settings.theme.dark": "Dark",
-    "settings.theme.system": "System Default"
+    "settings.theme.system": "System Default",
+    "inputs.durationWheel.hours": "Hours",
+    "inputs.durationWheel.minutes": "Minutes",
+    "auth.signup.passwordRule.length": "At least 8 characters",
+    "auth.signup.passwordRule.uppercase": "One uppercase letter",
+    "auth.signup.passwordRule.lowercase": "One lowercase letter",
+    "auth.signup.passwordRule.digit": "One number",
+    "auth.signup.passwordRule.symbol": "One symbol",
+    "map.editor.addMarker": "Add marker",
+    "map.editor.drawPath": "Draw path",
+    "map.editor.drawPolygon": "Draw polygon",
+    "map.editor.drawCircle": "Draw circle (tap center, then tap edge)",
+    "map.editor.deleteSelected": "Delete selected",
+    "map.editor.undoLastPoint": "Undo last point",
+    "map.editor.finishShape": "Finish shape"
   }
 }

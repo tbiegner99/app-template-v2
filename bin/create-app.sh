@@ -222,9 +222,13 @@ done
 # --- mobile bundle id ---
 if [ -d "$TARGET/mobile/$SLUG" ]; then
   NEW_PKG="${BUNDLE_PREFIX}.${SLUG}"
-  grep -rIl "com.mineSafe.mobile" "$TARGET/mobile/$SLUG" 2>/dev/null | while read -r f; do
-    sed -i.bak "s/com\.mineSafe\.mobile/${NEW_PKG}/g" "$f"
-    rm -f "$f.bak"
+  # local-dev scripts (pull-device-db) and the widgetbook app carry the id too.
+  for dir in "$TARGET/mobile/$SLUG" "$TARGET/mobile/widgetbook" "$TARGET/local-dev"; do
+    [ -d "$dir" ] || continue
+    grep -rIl -e "com.mineSafe.mobile" -e "com.minesafety.widgetbook" "$dir" 2>/dev/null | while read -r f; do
+      sed -i.bak "s/com\.mineSafe\.mobile/${NEW_PKG}/g; s/com\.minesafety\.widgetbook/${NEW_PKG}.widgetbook/g; s/Copyright © 2026 com\.minesafety/Copyright © 2026 ${BUNDLE_PREFIX}/g" "$f"
+      rm -f "$f.bak"
+    done
   done
   KOTLIN_FILE="$TARGET/mobile/$SLUG/android/app/src/main/kotlin/com/mineSafe/mobile/MainActivity.kt"
   if [ -f "$KOTLIN_FILE" ]; then

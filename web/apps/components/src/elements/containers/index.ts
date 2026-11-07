@@ -6,3 +6,7 @@ export * from './Modal';
 export * from './Section';
 export * from './Table';
 export * from './Tabs';
+export * from './StatusBanner';
+export * from './Timeline';
+export * from './UpdatedIndicator';
+export * from './Map';

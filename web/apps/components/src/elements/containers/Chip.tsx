@@ -16,7 +16,7 @@ const colorMap: Record<ThemeType, MuiChipProps['color']> = {
   [ThemeType.Info]: 'info',
 };
 
-const Chip: React.FC<ChipProps> = ({
+export const Chip: React.FC<ChipProps> = ({
   themeType = ThemeType.Primary,
   variant = 'filled',
   ...props

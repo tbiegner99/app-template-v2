@@ -51,7 +51,11 @@ export function registerRoutes(db: Database): Router {
 
   // Public routes
   router.post("/signin", controller.signIn);
-  router.post("/signout", controller.signOut);
+  // Sign-out loads the session when there is one, so the handler can revoke it
+  // server-side (without verifySession, req.session is never set and the
+  // refresh token would stay valid after sign-out). The session is optional:
+  // a request with no token still gets a 200.
+  router.post("/signout", verifySession({ sessionRequired: false }), controller.signOut);
 
   // Signup requires either an authenticated admin session or a valid
   // system-actor key (for bootstrapping the first user / scripted setup).

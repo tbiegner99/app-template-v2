@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:firebase_core/firebase_core.dart';
-import 'package:http/http.dart' as http;
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
@@ -10,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../auth/session_datasource.dart';
+import '../network/authenticated_api_client.dart';
 import '../di/service_locator.dart';
 import '../logger.dart';
 import '../router/app_router.dart';
@@ -125,15 +125,10 @@ class NotificationService {
       final deviceId = GetIt.instance<String>(instanceName: 'deviceId');
       final platform = Platform.isIOS ? 'ios' : 'android';
       final session = SessionDatasource();
-      final accessToken = await session.getAccessToken();
-      if (accessToken == null) return;
+      if (await session.getAccessToken() == null) return;
 
-      final response = await http.post(
+      final response = await AuthenticatedApiClient(session: session).post(
         Uri.parse('${ServiceLocator.backendUrl}/api/__SLUG__/v1/notifications/device-tokens'),
-        headers: {
-          'Content-Type': 'application/json',
-          'Cookie': 'sAccessToken=$accessToken',
-        },
         body: jsonEncode({
           'token': token,
           'platform': platform,
@@ -151,12 +146,10 @@ class NotificationService {
   static Future<void> deregisterToken(String token) async {
     try {
       final session = SessionDatasource();
-      final accessToken = await session.getAccessToken();
-      if (accessToken == null) return;
+      if (await session.getAccessToken() == null) return;
 
-      final response = await http.delete(
+      final response = await AuthenticatedApiClient(session: session).delete(
         Uri.parse('${ServiceLocator.backendUrl}/api/__SLUG__/v1/notifications/device-tokens/${Uri.encodeComponent(token)}'),
-        headers: {'Cookie': 'sAccessToken=$accessToken'},
       );
       _log.debug('Token deregistration response: ${response.statusCode}');
     } catch (e) {

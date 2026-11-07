@@ -1,0 +1,22 @@
+.banner {
+  align-items: flex-start;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.title {
+  overflow-wrap: anywhere;
+}
+
+/* Announcement text is plain text: keep the author's line breaks, never interpret markup. */
+.message {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}

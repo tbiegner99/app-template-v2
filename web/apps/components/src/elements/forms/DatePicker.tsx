@@ -43,7 +43,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
         disabled={disabled}
         slotProps={{
           textField: {
-            InputLabelProps: { shrink: true },
+            slotProps: { inputLabel: { shrink: true } },
             error: formElement.shouldShowError,
             helperText: formElement.shouldShowError ? formElement.errorMessage : undefined,
           },
@@ -100,7 +100,7 @@ export const DateRangePicker: React.FC<DateRangePickerProps> = ({
           maxDate={maxDate ?? undefined}
           slotProps={{
             textField: {
-              InputLabelProps: { shrink: true },
+              slotProps: { inputLabel: { shrink: true } },
               error: formElement.shouldShowError,
               helperText: formElement.shouldShowError ? formElement.errorMessage : undefined,
             },
@@ -128,7 +128,7 @@ export const DateRangePicker: React.FC<DateRangePickerProps> = ({
           maxDate={maxDate ?? undefined}
           slotProps={{
             textField: {
-              InputLabelProps: { shrink: true },
+              slotProps: { inputLabel: { shrink: true } },
               error: formElement.shouldShowError,
               helperText: formElement.shouldShowError ? formElement.errorMessage : undefined,
             },

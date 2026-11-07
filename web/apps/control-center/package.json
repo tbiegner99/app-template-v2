@@ -19,7 +19,7 @@
   "license": "ISC",
   "dependencies": {
     "@__SLUG__/components": "file:../components",
-    "@mui/x-data-grid": "^9.0.2",
+    "@mui/x-data-grid": "^9.15.0",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "react-router-dom": "^7.11.0",
@@ -27,7 +27,7 @@
     "supertokens-web-js": "^0.16.0"
   },
   "devDependencies": {
-    "@mui/material": "^7.3.6",
+    "@mui/material": "^9.5.0",
     "@rspack/cli": "^1.7.0",
     "@rspack/core": "^1.7.0",
     "@testing-library/jest-dom": "^6.9.1",

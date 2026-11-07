@@ -6,18 +6,18 @@ import { FlexRow } from '../containers';
 
 const fallback = {
   greeting: 'Hello, {{name}}!',
-  welcome: 'Welcome to MineSafety',
+  welcome: 'Welcome',
   item_count: 'You have {{count}} items',
 };
 
 const frKeys = {
   greeting: 'Bonjour, {{name}}!',
-  welcome: 'Bienvenue à MineSafety',
+  welcome: 'Bienvenue',
 };
 
 const esKeys = {
   greeting: '¡Hola, {{name}}!',
-  welcome: 'Bienvenido a MineSafety',
+  welcome: 'Bienvenido',
   item_count: 'Tienes {{count}} artículos',
 };
 const enOverrides = {

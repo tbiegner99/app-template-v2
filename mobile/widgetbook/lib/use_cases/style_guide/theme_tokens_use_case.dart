@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mobile/palette.dart';
+import 'package:__SLUG__/palette.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 
 Widget _elevationRow(String name, double value) {

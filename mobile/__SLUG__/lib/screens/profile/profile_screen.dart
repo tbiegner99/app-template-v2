@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:mobile/components/i18n/TranslationsProvider.dart';
+import 'package:__SLUG__/components/i18n/TranslationsProvider.dart';
 
 import '../../components/elements/buttons/buttons.dart';
 import '../../components/elements/containers/Card.dart';

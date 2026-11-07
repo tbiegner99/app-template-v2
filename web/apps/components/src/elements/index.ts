@@ -10,3 +10,4 @@ export * from './auth';
 export * from './feature-flags';
 export * from './brand';
 export * from './notifications';
+export * from './charts';

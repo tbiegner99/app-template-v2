@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mobile/components/i18n/TranslationsProvider.dart';
+import 'package:__SLUG__/components/i18n/TranslationsProvider.dart';
 import '../../components/elements/navigation/HamburgerMenu.dart';
 import '../../screens/home/home_screen.dart';
 import '../../screens/profile/profile_screen.dart';

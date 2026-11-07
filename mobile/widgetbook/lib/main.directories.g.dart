@@ -10,21 +10,44 @@
 // **************************************************************************
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'package:widgetbook/widgetbook.dart' as _widgetbook;
 import 'package:widgetbook_catalog/use_cases/elements/buttons/buttons_use_case.dart'
     as _widgetbook_catalog_use_cases_elements_buttons_buttons_use_case;
+import 'package:widgetbook_catalog/use_cases/elements/buttons/hold_to_confirm_button_use_case.dart'
+    as _widgetbook_catalog_use_cases_elements_buttons_hold_to_confirm_button_use_case;
+import 'package:widgetbook_catalog/use_cases/elements/containers/app_map_use_case.dart'
+    as _widgetbook_catalog_use_cases_elements_containers_app_map_use_case;
+import 'package:widgetbook_catalog/use_cases/elements/containers/avatar_icon_use_case.dart'
+    as _widgetbook_catalog_use_cases_elements_containers_avatar_icon_use_case;
+import 'package:widgetbook_catalog/use_cases/elements/containers/avatar_use_case.dart'
+    as _widgetbook_catalog_use_cases_elements_containers_avatar_use_case;
 import 'package:widgetbook_catalog/use_cases/elements/containers/card_use_case.dart'
     as _widgetbook_catalog_use_cases_elements_containers_card_use_case;
+import 'package:widgetbook_catalog/use_cases/elements/containers/editable_app_map_use_case.dart'
+    as _widgetbook_catalog_use_cases_elements_containers_editable_app_map_use_case;
 import 'package:widgetbook_catalog/use_cases/elements/inputs/date_range_selector_use_case.dart'
     as _widgetbook_catalog_use_cases_elements_inputs_date_range_selector_use_case;
 import 'package:widgetbook_catalog/use_cases/elements/inputs/date_selector_use_case.dart'
     as _widgetbook_catalog_use_cases_elements_inputs_date_selector_use_case;
+import 'package:widgetbook_catalog/use_cases/elements/inputs/duration_wheel_picker_use_case.dart'
+    as _widgetbook_catalog_use_cases_elements_inputs_duration_wheel_picker_use_case;
+import 'package:widgetbook_catalog/use_cases/elements/inputs/password_input_use_case.dart'
+    as _widgetbook_catalog_use_cases_elements_inputs_password_input_use_case;
+import 'package:widgetbook_catalog/use_cases/elements/inputs/password_rules_checklist_use_case.dart'
+    as _widgetbook_catalog_use_cases_elements_inputs_password_rules_checklist_use_case;
+import 'package:widgetbook_catalog/use_cases/elements/inputs/phone_input_use_case.dart'
+    as _widgetbook_catalog_use_cases_elements_inputs_phone_input_use_case;
 import 'package:widgetbook_catalog/use_cases/elements/inputs/signature_use_case.dart'
     as _widgetbook_catalog_use_cases_elements_inputs_signature_use_case;
 import 'package:widgetbook_catalog/use_cases/elements/inputs/text_input_use_case.dart'
     as _widgetbook_catalog_use_cases_elements_inputs_text_input_use_case;
 import 'package:widgetbook_catalog/use_cases/elements/navigation/bottom_nav_bar_use_case.dart'
     as _widgetbook_catalog_use_cases_elements_navigation_bottom_nav_bar_use_case;
+import 'package:widgetbook_catalog/use_cases/elements/search_box_use_case.dart'
+    as _widgetbook_catalog_use_cases_elements_search_box_use_case;
+import 'package:widgetbook_catalog/use_cases/elements/typography/formatted_date_use_case.dart'
+    as _widgetbook_catalog_use_cases_elements_typography_formatted_date_use_case;
 import 'package:widgetbook_catalog/use_cases/elements/typography/typography_use_case.dart'
     as _widgetbook_catalog_use_cases_elements_typography_typography_use_case;
 import 'package:widgetbook_catalog/use_cases/style_guide/colors_use_case.dart'
@@ -33,6 +56,8 @@ import 'package:widgetbook_catalog/use_cases/style_guide/theme_tokens_use_case.d
     as _widgetbook_catalog_use_cases_style_guide_theme_tokens_use_case;
 import 'package:widgetbook_catalog/use_cases/style_guide/typography_scale_use_case.dart'
     as _widgetbook_catalog_use_cases_style_guide_typography_scale_use_case;
+import 'package:widgetbook_catalog/use_cases/wizard/wizard_scaffold_use_case.dart'
+    as _widgetbook_catalog_use_cases_wizard_wizard_scaffold_use_case;
 
 final directories = <_widgetbook.WidgetbookNode>[
   _widgetbook.WidgetbookComponent(
@@ -61,6 +86,17 @@ final directories = <_widgetbook.WidgetbookNode>[
       _widgetbook.WidgetbookFolder(
         name: 'elements',
         children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'SearchBox',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Default',
+                builder:
+                    _widgetbook_catalog_use_cases_elements_search_box_use_case
+                        .searchBoxDefault,
+              ),
+            ],
+          ),
           _widgetbook.WidgetbookFolder(
             name: 'buttons',
             children: [
@@ -72,6 +108,29 @@ final directories = <_widgetbook.WidgetbookNode>[
                     builder:
                         _widgetbook_catalog_use_cases_elements_buttons_buttons_use_case
                             .destructiveButtonDefault,
+                  ),
+                ],
+              ),
+              _widgetbook.WidgetbookComponent(
+                name: 'HoldToConfirmButton',
+                useCases: [
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'Danger (start)',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_buttons_hold_to_confirm_button_use_case
+                            .holdToConfirmDanger,
+                  ),
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'Disabled (no signal)',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_buttons_hold_to_confirm_button_use_case
+                            .holdToConfirmDisabled,
+                  ),
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'Success',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_buttons_hold_to_confirm_button_use_case
+                            .holdToConfirmSuccess,
                   ),
                 ],
               ),
@@ -126,6 +185,93 @@ final directories = <_widgetbook.WidgetbookNode>[
             name: 'containers',
             children: [
               _widgetbook.WidgetbookComponent(
+                name: 'AppMap',
+                useCases: [
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'Empty',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_containers_app_map_use_case
+                            .mapEmpty,
+                  ),
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'Fixed height',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_containers_app_map_use_case
+                            .mapFixedHeight,
+                  ),
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'Markers, paths, and polygons',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_containers_app_map_use_case
+                            .mapCombined,
+                  ),
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'With circles',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_containers_app_map_use_case
+                            .mapWithCircles,
+                  ),
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'With markers',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_containers_app_map_use_case
+                            .mapWithMarkers,
+                  ),
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'With paths',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_containers_app_map_use_case
+                            .mapWithPaths,
+                  ),
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'With polygons',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_containers_app_map_use_case
+                            .mapWithPolygons,
+                  ),
+                ],
+              ),
+              _widgetbook.WidgetbookComponent(
+                name: 'Avatar',
+                useCases: [
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'Name only',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_containers_avatar_use_case
+                            .avatarNameOnly,
+                  ),
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'With photo and subtitle',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_containers_avatar_use_case
+                            .avatarWithPhotoAndSubtitle,
+                  ),
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'With subtitle',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_containers_avatar_use_case
+                            .avatarWithSubtitle,
+                  ),
+                ],
+              ),
+              _widgetbook.WidgetbookComponent(
+                name: 'AvatarIcon',
+                useCases: [
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'Initials',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_containers_avatar_icon_use_case
+                            .avatarIconInitials,
+                  ),
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'Photo',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_containers_avatar_icon_use_case
+                            .avatarIconPhoto,
+                  ),
+                ],
+              ),
+              _widgetbook.WidgetbookComponent(
                 name: 'CustomCard',
                 useCases: [
                   _widgetbook.WidgetbookUseCase(
@@ -139,6 +285,29 @@ final directories = <_widgetbook.WidgetbookNode>[
                     builder:
                         _widgetbook_catalog_use_cases_elements_containers_card_use_case
                             .cardShortContent,
+                  ),
+                ],
+              ),
+              _widgetbook.WidgetbookComponent(
+                name: 'EditableAppMap',
+                useCases: [
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'Empty',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_containers_editable_app_map_use_case
+                            .editableMapEmpty,
+                  ),
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'Markers only',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_containers_editable_app_map_use_case
+                            .editableMapMarkersOnly,
+                  ),
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'With initial shapes',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_containers_editable_app_map_use_case
+                            .editableMapWithInitialShapes,
                   ),
                 ],
               ),
@@ -172,6 +341,62 @@ final directories = <_widgetbook.WidgetbookNode>[
                     builder:
                         _widgetbook_catalog_use_cases_elements_inputs_date_selector_use_case
                             .dateSelectorDateOnly,
+                  ),
+                ],
+              ),
+              _widgetbook.WidgetbookComponent(
+                name: 'DurationWheelPicker',
+                useCases: [
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'Capped at 2 hours',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_inputs_duration_wheel_picker_use_case
+                            .durationWheelPickerCapped,
+                  ),
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'Default',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_inputs_duration_wheel_picker_use_case
+                            .durationWheelPickerDefault,
+                  ),
+                ],
+              ),
+              _widgetbook.WidgetbookComponent(
+                name: 'PasswordInput',
+                useCases: [
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'Default',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_inputs_password_input_use_case
+                            .passwordInputDefault,
+                  ),
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'Error state',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_inputs_password_input_use_case
+                            .passwordInputError,
+                  ),
+                ],
+              ),
+              _widgetbook.WidgetbookComponent(
+                name: 'PasswordRulesChecklist',
+                useCases: [
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'Default',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_inputs_password_rules_checklist_use_case
+                            .passwordRulesChecklistDefault,
+                  ),
+                ],
+              ),
+              _widgetbook.WidgetbookComponent(
+                name: 'PhoneInput',
+                useCases: [
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'Default',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_inputs_phone_input_use_case
+                            .phoneInputDefault,
                   ),
                 ],
               ),
@@ -240,6 +465,39 @@ final directories = <_widgetbook.WidgetbookNode>[
                             .typographyScale,
                   ),
                 ],
+              ),
+              _widgetbook.WidgetbookComponent(
+                name: 'FormattedDate',
+                useCases: [
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'Custom pattern',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_typography_formatted_date_use_case
+                            .formattedDateCustomPattern,
+                  ),
+                  _widgetbook.WidgetbookUseCase(
+                    name: 'Default',
+                    builder:
+                        _widgetbook_catalog_use_cases_elements_typography_formatted_date_use_case
+                            .formattedDateDefault,
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ],
+      ),
+      _widgetbook.WidgetbookFolder(
+        name: 'wizard',
+        children: [
+          _widgetbook.WidgetbookComponent(
+            name: 'WizardScaffold',
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Default',
+                builder:
+                    _widgetbook_catalog_use_cases_wizard_wizard_scaffold_use_case
+                        .wizardScaffoldDefault,
               ),
             ],
           ),

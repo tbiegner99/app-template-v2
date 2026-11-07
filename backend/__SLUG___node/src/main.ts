@@ -62,9 +62,11 @@ function initFirebase(): admin.app.App {
 function initDbPool(): Pool {
   const connectionString = process.env.DATABASE_URL;
   if (connectionString) {
-    return new Pool({ connectionString });
+    return new Pool({ connectionString, options: "-c timezone=UTC" });
   }
   return new Pool({
+    // Session timezone fixed at connection time (Constitution XX).
+    options: "-c timezone=UTC",
     host: process.env.DB_HOST || "localhost",
     port: Number(process.env.DB_PORT || 5432),
     user: process.env.DB_USER || "__SLUG__",

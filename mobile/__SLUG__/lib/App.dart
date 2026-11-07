@@ -1,6 +1,7 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:mobile/components/i18n/TranslationsProvider.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:__SLUG__/components/i18n/TranslationsProvider.dart';
 
 import 'components/auth/auth_provider.dart';
 import 'components/feature_flags/feature_flag_provider.dart';
@@ -41,6 +42,11 @@ class MyApp extends StatelessWidget {
               theme: muiTheme,
               darkTheme: muiDarkTheme,
               themeMode: ThemeModeScope.of(context).themeMode,
+              localizationsDelegates: const [
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
               routerConfig: AppRouter.router,
               builder: (context, child) => FeatureFlagProvider(
                 notifier: ServiceLocator.get<FeatureFlagController>(),

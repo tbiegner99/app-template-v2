@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../components/auth/auth_provider.dart';
-import '../../components/elements/typography/typography.dart';
 import '../../components/i18n/TranslationsProvider.dart';
 import '../../theme_provider.dart';
 

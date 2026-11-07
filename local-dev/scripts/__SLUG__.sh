@@ -32,11 +32,12 @@ Commands:
   restart  | r     <container> [...]|all   Restart one, many, or all containers
   rebuild  | rb    <container> [...]|all   Rebuild and restart one, many, or all containers
   logs     | l     <container>       Follow log output for a container
-  health   | h     <container|all>   Report health status of containers
+  health   | h     [container ...]   Live health table (healthy/unhealthy/down); --once for a single pass
   reset-db | rdb | dbr               Drop, reseed, and migrate the local database
   db-migrate | dbm                   Run Liquibase migrations without resetting the database
   pull-device-db | pddb  [-o] [-s <serial>]  Pull app.db from connected device to current directory
   devices        | ld                        List connected iOS and Android devices
+  location | loc  set|move|show [-d <device>]   Simulate GPS on an iOS simulator / Android emulator
   build-web | bw  [app]              Build a web app and restart the ui container
   alias    | a     <alias> <container>       Add a short-name container alias
   alias    | a     add <alias> <container>   Add a short-name container alias
@@ -54,6 +55,8 @@ Examples:
   __SLUG__ reset-db                     __SLUG__ rdb
   __SLUG__ db-migrate                   __SLUG__ dbm
   __SLUG__ pull-device-db               __SLUG__ pddb -o -s emulator-5554
+  __SLUG__ location set 40.7128 -74.0060 -d "iPhone 16"
+  __SLUG__ location move north 200 --speed walk       __SLUG__ loc move e 500 -s 50kmh
   __SLUG__ build-web                    __SLUG__ bw control-center
   __SLUG__ alias list                   __SLUG__ a list
   __SLUG__ alias add cache __SLUG__-redis
@@ -90,6 +93,7 @@ case "$CMD" in
   db-migrate|dbm)      ___SLUG___run_cmd db-migrate ;;
   pull-device-db|pddb) shift; ___SLUG___run_cmd pull-device-db "$@" ;;
   devices|ld)          ___SLUG___run_cmd devices ;;
+  location|loc)        shift; ___SLUG___run_cmd location "$@" ;;
   build-web|bw)     shift; ___SLUG___run_cmd build-web "$@" ;;
   alias|a)          shift; ___SLUG___run_cmd alias "$@" ;;
   help|--help|-h)   ___SLUG___help; exit 0 ;;

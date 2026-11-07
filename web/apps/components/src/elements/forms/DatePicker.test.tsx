@@ -9,7 +9,7 @@ import { ThemeProvider } from '../../context/ThemeProvider';
 describe('DatePicker', () => {
   it('renders with label', () => {
     render(<DatePicker label="Start Date" value={null} onChange={vi.fn()} />);
-    expect(screen.getByLabelText('Start Date')).toBeInTheDocument();
+    expect(screen.getAllByLabelText('Start Date').length).toBeGreaterThan(0);
   });
 
   it('renders without label', () => {
@@ -19,7 +19,7 @@ describe('DatePicker', () => {
 
   it('renders disabled', () => {
     render(<DatePicker label="Date" disabled value={null} onChange={vi.fn()} />);
-    expect(screen.getByLabelText('Date')).toBeDisabled();
+    expect(screen.getAllByLabelText('Date').some((el) => el.hasAttribute('disabled') || el.getAttribute('aria-disabled') === 'true')).toBe(true);
   });
 });
 
@@ -30,8 +30,8 @@ describe('DateRangePicker', () => {
 
   it('renders start and end pickers', () => {
     render(<DateRangePicker value={null} onChange={vi.fn()} />, { wrapper });
-    expect(screen.getByLabelText('Start')).toBeInTheDocument();
-    expect(screen.getByLabelText('End')).toBeInTheDocument();
+    expect(screen.getAllByLabelText('Start').length).toBeGreaterThan(0);
+    expect(screen.getAllByLabelText('End').length).toBeGreaterThan(0);
   });
 
   it('renders with existing date range value', () => {
@@ -39,6 +39,6 @@ describe('DateRangePicker', () => {
       <DateRangePicker value={{ start: dayjs('2024-01-01'), end: dayjs('2024-01-31') }} onChange={vi.fn()} />,
       { wrapper }
     );
-    expect(screen.getByLabelText('Start')).toBeInTheDocument();
+    expect(screen.getAllByLabelText('Start').length).toBeGreaterThan(0);
   });
 });

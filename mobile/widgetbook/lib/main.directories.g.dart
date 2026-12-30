@@ -80,6 +80,17 @@ final directories = <_widgetbook.WidgetbookNode>[
       ),
     ],
   ),
+  _widgetbook.WidgetbookComponent(
+    name: 'ThemeData',
+    useCases: [
+      _widgetbook.WidgetbookUseCase(
+        name: 'Type scale',
+        builder:
+            _widgetbook_catalog_use_cases_style_guide_typography_scale_use_case
+                .typographyScaleUseCase,
+      ),
+    ],
+  ),
   _widgetbook.WidgetbookFolder(
     name: 'components',
     children: [
@@ -500,22 +511,6 @@ final directories = <_widgetbook.WidgetbookNode>[
                         .wizardScaffoldDefault,
               ),
             ],
-          ),
-        ],
-      ),
-    ],
-  ),
-  _widgetbook.WidgetbookFolder(
-    name: 'material',
-    children: [
-      _widgetbook.WidgetbookComponent(
-        name: 'ThemeData',
-        useCases: [
-          _widgetbook.WidgetbookUseCase(
-            name: 'Type scale',
-            builder:
-                _widgetbook_catalog_use_cases_style_guide_typography_scale_use_case
-                    .typographyScaleUseCase,
           ),
         ],
       ),

@@ -14,7 +14,13 @@
 # keeps real credentials out of shell history, scripts and git — never
 # hardcode a role password in a committed migration.
 #
-# Adding a service: add a flag in the option loop, a menu entry, and a
+# --out <file>: with --prod, write the SQL to <file> instead of stdout. The SQL
+# sets the role password, so the file is a secret: it is created mode 600.
+# Delete it once it has been run.
+#
+# --all: does the above for every service in turn.
+#
+# Adding a service: add a flag in the option loop, a menu entry, the --all list, and a
 # GRANTS branch below. Keep each branch to the tables that service touches;
 # when a new migration adds a table, add the grant for the service that owns
 # it and re-run this command.
@@ -26,6 +32,8 @@ source "$__SLUG_UPPER___SCRIPT_DIR/lib/compose.sh"
 SERVICE=""
 ROLE=""
 PROD=false
+ALL=false
+OUT=""
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -34,10 +42,37 @@ while [ $# -gt 0 ]; do
     --notifications) SERVICE="notifications" ;;
     --prod)          PROD=true ;;
     --user)          shift; ROLE="${1:-}" ;;
+    --all)           ALL=true ;;
+    --out)           shift; OUT="${1:-}"; [ -n "$OUT" ] || { echo "Error: --out needs a file path" >&2; exit 1; } ;;
     *) echo "Error: unknown option '$1'" >&2; exit 1 ;;
   esac
   shift
 done
+
+if [ -n "$OUT" ] && [ "$PROD" != true ]; then
+  echo "Error: --out only applies with --prod (without it the SQL is run, not printed)" >&2
+  exit 1
+fi
+
+# --all: run this script once per service (each gets its own role and password).
+if [ "$ALL" = true ]; then
+  if [ -n "$SERVICE" ] || [ -n "$ROLE" ]; then
+    echo "Error: --all cannot be combined with a service flag or --user" >&2
+    exit 1
+  fi
+  _args=()
+  [ "$PROD" = true ] && _args+=(--prod)
+  if [ -n "$OUT" ]; then
+    ( umask 077; : > "$OUT" )   # start empty and owner-only; each run appends
+    _args+=(--out "$OUT")
+  fi
+  for _svc in mobile admin notifications; do
+    echo ""
+    echo "=================== $_svc ==================="
+    __SLUG_UPPER___DBMU_APPEND=1 bash "${BASH_SOURCE[0]}" "--$_svc" --user "__SLUG___${_svc}_svc" ${_args[@]+"${_args[@]}"}
+  done
+  exit 0
+fi
 
 if [ -z "$SERVICE" ]; then
   echo "Which service is this role for?"
@@ -119,6 +154,20 @@ SQL
 )
 
 if [ "$PROD" = true ]; then
+  if [ -n "$OUT" ]; then
+    # Appended when --all is driving. Owner-only before anything is written.
+    [ "${__SLUG_UPPER___DBMU_APPEND:-}" = 1 ] || ( umask 077; : > "$OUT" )
+    chmod 600 "$OUT"
+    {
+      echo "-- Role: $ROLE (service: $SERVICE). Run against the target database."
+      echo ""
+      echo "$SQL_STATEMENTS"
+      echo ""
+    } >> "$OUT"
+    echo "SQL for $ROLE written to $OUT"
+    echo "Generated password for $ROLE (store it in your secrets manager, not in a file): $PASSWORD"
+    exit 0
+  fi
   echo ""
   echo "-- Run the following against the target database (role: $ROLE):"
   echo ""

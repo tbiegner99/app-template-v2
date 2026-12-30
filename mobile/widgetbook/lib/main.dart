@@ -1,7 +1,7 @@
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:__SLUG__/dark_theme.dart';
 import 'package:__SLUG__/theme.dart';
 import 'package:widgetbook/widgetbook.dart';
@@ -24,10 +24,14 @@ class WidgetbookApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Widgetbook.material(
+    return Widgetbook(
+      // widgetbook's own Material helpers are built on flutter/material.dart, so
+      // the app and theme wrappers are supplied here from material_ui.
+      appBuilder: _appBuilder,
       directories: directories,
       addons: [
-        MaterialThemeAddon(
+        ThemeAddon<ThemeData>(
+          themeBuilder: _themeBuilder,
           themes: [
             WidgetbookTheme(name: 'Light', data: muiTheme),
             WidgetbookTheme(name: 'Dark', data: muiDarkTheme),
@@ -41,4 +45,25 @@ class WidgetbookApp extends StatelessWidget {
       ],
     );
   }
+}
+
+Widget _appBuilder(BuildContext context, Widget child) {
+  return MaterialApp(
+    debugShowCheckedModeBanner: false,
+    localizationsDelegates: GlobalMaterialLocalizations.delegates,
+    home: Material(child: child),
+  );
+}
+
+Widget _themeBuilder(BuildContext context, ThemeData theme, Widget child) {
+  return Theme(
+    data: theme,
+    // ignore: deprecated_member_use
+    child: MaterialUiCompatibilityBridge(
+      child: ColoredBox(
+        color: theme.scaffoldBackgroundColor,
+        child: DefaultTextStyle(style: theme.textTheme.bodyMedium!, child: child),
+      ),
+    ),
+  );
 }

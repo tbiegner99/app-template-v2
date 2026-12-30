@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../typography/typography.dart';
 import 'package:__SLUG__/components/i18n/TranslationsProvider.dart';
 

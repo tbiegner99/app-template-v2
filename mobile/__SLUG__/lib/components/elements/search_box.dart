@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Reusable case-insensitive substring search input (research.md #6),
 /// consumed by [ContactListsScreen], [ContactListAddMembersScreen], and

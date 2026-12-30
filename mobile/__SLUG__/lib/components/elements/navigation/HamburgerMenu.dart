@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../components/auth/auth_provider.dart';
@@ -11,6 +11,10 @@ import 'rename_favorite_dialog.dart';
 class HamburgerMenu extends StatefulWidget {
   const HamburgerMenu({super.key});
 
+  /// Extra menu items contributed by optional feature modules, inserted
+  /// between the favorites list and "Add to Favorites".
+  static List<Widget> Function(BuildContext context)? extraMenuItemsBuilder;
+
   @override
   State<HamburgerMenu> createState() => _HamburgerMenuState();
 }
@@ -18,10 +22,6 @@ class HamburgerMenu extends StatefulWidget {
 class _HamburgerMenuState extends State<HamburgerMenu> {
   final NavController _navController = ServiceLocator.get<NavController>();
   bool _favoritesExpanded = true;
-
-  /// Extra menu items contributed by optional feature modules, inserted
-  /// between the favorites list and "Add to Favorites".
-  static List<Widget> Function(BuildContext context)? extraMenuItemsBuilder;
 
   String? _currentDisplayName(String currentPath) => null;
 
@@ -124,7 +124,7 @@ class _HamburgerMenuState extends State<HamburgerMenu> {
                     ],
                   ),
                 ),
-                ...?extraMenuItemsBuilder?.call(context),
+                ...?HamburgerMenu.extraMenuItemsBuilder?.call(context),
                 const Divider(height: 1),
                 ListTile(
                   leading: Icon(

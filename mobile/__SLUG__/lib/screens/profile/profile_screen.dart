@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:__SLUG__/components/i18n/TranslationsProvider.dart';
 
 import '../../components/elements/buttons/buttons.dart';

@@ -33,6 +33,7 @@ ___SLUG___discover_compose_files() {
     find "$__SLUG_UPPER___REPO_ROOT" \
       -maxdepth 3 \
       -name "docker-compose*.yml" \
+      -not -path "$__SLUG_UPPER___REPO_ROOT/deploy/*" \
       -not -path "*/node_modules/*" \
       -not -path "*/.git/*" \
       -not -path "*/build/*" \

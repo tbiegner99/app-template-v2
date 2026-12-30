@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A circular user avatar. Shows the photo at [avatarUrl] when present;
 /// otherwise falls back to the user's initials derived from [name] (the

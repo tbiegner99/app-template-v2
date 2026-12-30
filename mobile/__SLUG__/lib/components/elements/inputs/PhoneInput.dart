@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../typography/typography.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 
@@ -44,9 +44,8 @@ class PhoneInput extends StatelessWidget {
           children: [
             PhoneFormField(
               key: fieldKey,
-              initialValue: initialValue,
-              defaultCountry: defaultCountry,
-              errorText: invalidText,
+              initialValue: initialValue ?? PhoneNumber(isoCode: IsoCode.values.byName(defaultCountry), nsn: ''),
+              validator: PhoneValidator.valid(context, errorText: invalidText),
               onChanged: (phone) {
                 state.didChange(phone);
                 onChanged(phone);

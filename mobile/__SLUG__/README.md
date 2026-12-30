@@ -8,7 +8,7 @@ This project is a Flutter application that uses Rust for native Typst document c
 
 ### Prerequisites
 
-- Flutter SDK (^3.10.4)
+- Flutter SDK 3.50.4 (pinned in `.fvmrc`; run `fvm use`)
 - Rust toolchain (for native library compilation)
 - For iOS: Xcode with command line tools
 - For Android: Android NDK

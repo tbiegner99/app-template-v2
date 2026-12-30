@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:__SLUG__/components/i18n/Dictionary.dart';
 import 'package:__SLUG__/components/i18n/TranslationsProvider.dart';
 

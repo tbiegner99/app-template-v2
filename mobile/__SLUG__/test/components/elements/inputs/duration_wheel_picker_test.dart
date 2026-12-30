@@ -1,5 +1,5 @@
 import 'package:__SLUG__/components/elements/inputs/duration_wheel_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../helpers/translations_test_helper.dart';

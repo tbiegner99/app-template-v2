@@ -24,7 +24,7 @@ class LocalNotifications {
     const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
     const darwinInit = DarwinInitializationSettings();
     const initSettings = InitializationSettings(android: androidInit, iOS: darwinInit);
-    await _plugin.initialize(initSettings);
+    await _plugin.initialize(settings: initSettings);
 
     final androidImpl = _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
     await androidImpl?.createNotificationChannel(_androidChannel);
@@ -34,11 +34,11 @@ class LocalNotifications {
   }
 
   static Future<void> showAlert(int id, String title, String body) async {
-    await _plugin.show(id, title, body, _notificationDetails);
+    await _plugin.show(id: id, title: title, body: body, notificationDetails: _notificationDetails);
   }
 
   static Future<void> cancel(int id) async {
-    await _plugin.cancel(id);
+    await _plugin.cancel(id: id);
   }
 
   static Future<void> cancelAll() async {

@@ -6,24 +6,80 @@ source "$__SLUG_UPPER___HOME/lib/resolve-dir.sh"
 source "$__SLUG_UPPER___SCRIPT_DIR/lib/env.sh"
 source "$__SLUG_UPPER___SCRIPT_DIR/lib/compose.sh"
 
+_health_usage() {
+  cat <<'USAGE'
+Usage: __SLUG__ health [options] [target ...|all]
+
+Options:
+  -e, --env <name>  Environment to check (default: local, or $__SLUG_UPPER___HEALTH_ENV)
+      --staging     Shorthand for --env staging
+  -1, --once        Single pass, exit 1 if anything is not healthy
+  -h, --help        Show this help
+
+local       checks the Docker containers (optionally limited to the names given).
+<name>      probes a deployed environment over HTTP (no Docker needed). Targets are
+            "api" and "web", with URLs taken from local-dev/.env, for example:
+              __SLUG_UPPER___STAGING_API_URL=https://api.staging.example.com/api/__SLUG__/health
+              __SLUG_UPPER___STAGING_WEB_URL=https://staging.example.com/
+USAGE
+}
+
 ONCE=0
+ENVIRONMENT="${__SLUG_UPPER___HEALTH_ENV:-local}"
 TARGETS=()
-for arg in "$@"; do
-  case "$arg" in
+while [ $# -gt 0 ]; do
+  case "$1" in
     --once|-1) ONCE=1 ;;
+    --staging) ENVIRONMENT=staging ;;
+    --env|-e)  shift; ENVIRONMENT="${1:-}"; [ $# -gt 0 ] || break ;;
+    --env=*)   ENVIRONMENT="${1#--env=}" ;;
+    -h|--help) _health_usage; exit 0 ;;
     all) ;; # same as no arguments
-    *) TARGETS+=("$(resolve_alias "$arg")") ;;
+    -*) echo "Error: unknown option '$1'" >&2; _health_usage >&2; exit 1 ;;
+    *) TARGETS+=("$1") ;;
   esac
+  shift
 done
 
-___SLUG___check_docker
+case "$ENVIRONMENT" in
+  ''|*[!A-Za-z0-9_]*) echo "Error: invalid environment name '$ENVIRONMENT'" >&2; exit 1 ;;
+esac
+ENV_KEY="$(printf '%s' "$ENVIRONMENT" | tr '[:lower:]' '[:upper:]')"
 
-if [ "${#TARGETS[@]}" -eq 0 ]; then
-  for name in $(list_containers); do TARGETS+=("$name"); done
+_remote_url_of() { # target -> URL, empty if not configured
+  local var
+  case "$1" in
+    api) var="__SLUG_UPPER___${ENV_KEY}_API_URL" ;;
+    web) var="__SLUG_UPPER___${ENV_KEY}_WEB_URL" ;;
+    *) return 0 ;;
+  esac
+  printf '%s' "${!var:-}"
+}
+
+if [ "$ENVIRONMENT" != "local" ]; then
+  if [ "${#TARGETS[@]}" -eq 0 ]; then
+    for name in api web; do
+      if [ -n "$(_remote_url_of "$name")" ]; then TARGETS+=("$name"); fi
+    done
+    [ "${#TARGETS[@]}" -gt 0 ] || { echo "Error: no URLs for '$ENVIRONMENT'. Set __SLUG_UPPER___${ENV_KEY}_API_URL / _WEB_URL in local-dev/.env" >&2; exit 1; }
+  else
+    for name in "${TARGETS[@]}"; do
+      [ -n "$(_remote_url_of "$name")" ] || { echo "Error: unknown or unconfigured $ENVIRONMENT target '$name' (api, web)" >&2; exit 1; }
+    done
+  fi
 else
-  for name in "${TARGETS[@]}"; do
-    resolve_container "$name" >/dev/null || exit 1
-  done
+  ___SLUG___check_docker
+  if [ "${#TARGETS[@]}" -eq 0 ]; then
+    for name in $(list_containers); do TARGETS+=("$name"); done
+  else
+    resolved=()
+    for name in "${TARGETS[@]}"; do
+      alias_name="$(resolve_alias "$name")"
+      resolve_container "$alias_name" >/dev/null || exit 1
+      resolved+=("$alias_name")
+    done
+    TARGETS=("${resolved[@]}")
+  fi
 fi
 
 COUNT=${#TARGETS[@]}
@@ -33,6 +89,17 @@ COUNT=${#TARGETS[@]}
 # unhealthy = running but healthcheck failing or still starting
 # down      = not running / does not exist
 _status_of() {
+  if [ "$ENVIRONMENT" != "local" ]; then
+    # healthy = 2xx/3xx; unhealthy = server answered with an error; down = no answer
+    local code
+    code=$(curl -s -o /dev/null -m 5 -w '%{http_code}' "$(_remote_url_of "$1")" 2>/dev/null) || code=000
+    case "$code" in
+      2??|3??) echo healthy ;;
+      000) echo down ;;
+      *) echo unhealthy ;;
+    esac
+    return
+  fi
   local info state health
   info=$(docker inspect --format '{{.State.Status}} {{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' "$1" 2>/dev/null) || { echo down; return; }
   state="${info%% *}"; health="${info##* }"
@@ -66,7 +133,7 @@ fi
 
 trap 'printf "\033[?25h\n"; exit 0' INT TERM
 printf "\033[?25l"
-printf "__SLUG__ health — Ctrl-C to exit\n\n"
+printf "__SLUG__ health (%s) — Ctrl-C to exit\n\n" "$ENVIRONMENT"
 for name in "${TARGETS[@]}"; do _row "$name" "checking"; printf "\n"; done
 
 FRAMES=(⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏)

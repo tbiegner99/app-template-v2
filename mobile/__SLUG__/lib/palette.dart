@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Raw color scales — mirrors web/apps/components/src/theme/Palette.ts
 class AppPalette {

@@ -1,5 +1,5 @@
 import 'package:dropdown_search/dropdown_search.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SearchableDropdownInput<T> extends StatelessWidget {
   final String labelText;
@@ -46,7 +46,7 @@ class SearchableDropdownInput<T> extends StatelessWidget {
             decoration: InputDecoration(hintText: 'Search'),
           ),
         ),
-        onChanged: onChanged,
+        onSelected: onChanged,
         selectedItem: selectedValue,
         dropdownBuilder: (context, selectedItem) {
           if (selectedItem == null) {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'TextInput.dart';
 
 /// A [TextInput] wrapper for password entry: obscures text by default and

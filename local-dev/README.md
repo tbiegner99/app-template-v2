@@ -72,8 +72,12 @@ __SLUG__ stop all       # stop everything
 | `stop` | `x` | `<container\|all>` | Stop one or all containers |
 | `restart` | `r` | `<container>` | Restart a container (no rebuild) |
 | `rebuild` | `rb` | `<container>` | Rebuild image and restart |
-| `logs` | `l` | `<container>` | Follow log output |
-| `health` | `h` | `<container\|all>` | Report health status |
+| `logs` | `l` | `<container> [--tail <n>] [--no-follow]` | Follow log output |
+| `env` | — | `<container>` | Print the env vars inside a container |
+| `shell` | `sh` | `<container>` | Open a `sh` session in a container |
+| `exec` | `ex` | `<container> <cmd...>` | Run a command in a container |
+| `db-manage-users` | `dbmu` | `[--all\|--admin\|--mobile\|--notifications] [--prod [--out <file>]]` | Create/rotate per-service DB roles |
+| `health` | `h` | `[--env <name>] <container\|all>` | Report health status, locally or of a deployed environment |
 | `reset-db` | `rdb`, `dbr` | — | Drop, reseed, and migrate DB |
 | `alias` | `a` | `<alias> <container>` | Add a short-name container alias (implicit `add`) |
 | `alias add` | `a add` | `<alias> <container>` | Add a short-name container alias |

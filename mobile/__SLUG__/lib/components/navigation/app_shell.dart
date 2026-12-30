@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:__SLUG__/components/i18n/TranslationsProvider.dart';
 import '../../components/elements/navigation/HamburgerMenu.dart';
